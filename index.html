@@ -138,6 +138,32 @@ body {
 	} catch (e) {}
 })();
 </script>
+<script>
+// поле ввода для телефона (имя кота, Надя 8 декабря): настоящее поле страницы поверх игры — по касанию телефон
+// открывает свою клавиатуру. Игра читает window.__askVal и window.__askDone (scripts/world.gd, _ask_text).
+(function () {
+	window.__askClose = function () { var o = document.getElementById('ask-text'); if (o) o.remove(); };
+	window.__askText = function (ph, ok, max) {
+		window.__askClose();
+		window.__askVal = ''; window.__askDone = false;
+		var box = document.createElement('div');
+		box.id = 'ask-text';
+		box.style.cssText = 'position:fixed;left:50%;top:4%;transform:translateX(-50%);z-index:1000;display:flex;gap:8px;padding:10px;background:#2a1712;border:2px solid #c79a6b;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.5);';
+		var inp = document.createElement('input');
+		inp.type = 'text'; inp.maxLength = max; inp.placeholder = ph; inp.autocomplete = 'off';
+		inp.style.cssText = 'font-size:18px;padding:8px 10px;width:190px;background:#f7edd8;color:#4a2e1c;border:1px solid #7a5e44;border-radius:4px;outline:none;';
+		var b = document.createElement('button');
+		b.textContent = ok;
+		b.style.cssText = 'font-size:18px;padding:8px 14px;background:#c9943f;color:#2a1712;border:none;border-radius:4px;';
+		var fin = function () { window.__askVal = inp.value; window.__askDone = true; window.__askClose(); };
+		inp.addEventListener('input', function () { window.__askVal = inp.value; });
+		['keydown', 'keyup', 'keypress'].forEach(function (k) { inp.addEventListener(k, function (e) { if (k === 'keydown' && e.key === 'Enter') fin(); e.stopPropagation(); }); });
+		b.addEventListener('click', fin);
+		box.appendChild(inp); box.appendChild(b); document.body.appendChild(box);
+		try { inp.focus(); } catch (e) {}
+	};
+})();
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -156,7 +182,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14346980,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14395364,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
