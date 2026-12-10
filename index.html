@@ -38,7 +38,7 @@ body {
 }
 
 #status {
-	background-color: #242424;
+	background-color: #000000;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -121,7 +121,7 @@ body {
 		tg.ready();
 		tg.expand();
 		if (tg.isVersionAtLeast && tg.isVersionAtLeast('7.7')) tg.disableVerticalSwipes();
-		if (tg.isVersionAtLeast && tg.isVersionAtLeast('6.1')) { tg.setHeaderColor('#140c0a'); tg.setBackgroundColor('#140c0a'); }
+		if (tg.isVersionAtLeast && tg.isVersionAtLeast('6.1')) { tg.setHeaderColor('#000000'); tg.setBackgroundColor('#000000'); }
 		// поля, занятые Telegram (его кнопки сверху на весь экран, вырез камеры) — игра читает их и сдвигает интерфейс
 		var upd = function () {
 			var s = tg.safeAreaInset || {}, c = tg.contentSafeAreaInset || {};
@@ -182,7 +182,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","mainPack":"index.a779c53c35.pck","experimentalVK":false,"fileSizes":{"index.a779c53c35.pck":15484784,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","mainPack":"index.52ab876ee8.pck","experimentalVK":false,"fileSizes":{"index.52ab876ee8.pck":15484608,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
